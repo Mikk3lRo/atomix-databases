@@ -180,7 +180,7 @@ final class DbTest extends TestCase
 
         $db->connect();
 
-        `systemctl stop mysql`;
+        shell_exec('systemctl stop mysql');
 
         try {
             $this->expectOutputRegex("#Connection lost on .*will attempt to reconnect.*Failed to connect#s");
@@ -188,7 +188,7 @@ final class DbTest extends TestCase
         } catch (Exception $e) {
             $this->assertRegExp('#Failed to connect#', $e->getMessage());
         }
-        `systemctl start mysql`;
+        shell_exec('systemctl start mysql');
     }
 
 

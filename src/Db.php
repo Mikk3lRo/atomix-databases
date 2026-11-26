@@ -502,7 +502,7 @@ class Db implements LoggerAwareInterface
             );
         }
         $cmd = 'mysql ' . $this->shellArgs() . ' < ' . escapeshellarg($file);
-        `$cmd`;
+        shell_exec($cmd);
     }
 
 
@@ -519,7 +519,7 @@ class Db implements LoggerAwareInterface
     {
         $dumpArgs = '--routines --add-drop-table'; //TODO: optimal parameters here!!!
         $cmd = 'mysqldump ' . $this->shellArgs() . ' ' . $dumpArgs . '> ' . escapeshellarg($file);
-        `$cmd 2>/dev/null`;
+        shell_exec($cmd . ' 2>/dev/null');
         if (!file_exists($file) || filesize($file) == 0) {
             throw new Exception(
                 sprintf(
